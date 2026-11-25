@@ -31,7 +31,7 @@ app.get("/", (request, response) => {
 app.post("/cadastrar", (request, response) => {
     const { titulo, artista, genero, ano, duracao } = request.body
 
-    const comandoInsert = "INSERT INTO musicas_JulioSuaresb(titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
+    const comandoInsert = "INSERT INTO musicas_JulioSuares(titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
 
     sql.query(comandoInsert, [titulo, artista, genero, ano, duracao], (error) => {
         if (error) {
@@ -53,3 +53,19 @@ app.listen(3000, () =>  {
 
 
 export default app
+
+
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_JulioSuares WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
