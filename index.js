@@ -74,7 +74,7 @@ app.put("/editar/:id", (request, response) => {
     const { id } = request.params
     const { titulo, artista, genero, ano, duracao } = request.body
 
-    const comandoUpdate = "UPDATE musicas_seunome SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?"
+    const comandoUpdate = "UPDATE musicas_JulioSuares SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?"
 
     sql.query(comandoUpdate, [titulo, artista, genero, ano, duracao, id], (error) => {
         if (error) {
@@ -89,7 +89,7 @@ app.put("/editar/:id", (request, response) => {
 app.delete("/apagar/:id", (request, response) => {
     const { id } = request.params
 
-    const comandoDelete = "DELETE FROM musicas_seunome WHERE id = ?"
+    const comandoDelete = "DELETE FROM musicas_JulioSuares WHERE id = ?"
 
     sql.query(comandoDelete, [id], (error) => {
         if (error) {
