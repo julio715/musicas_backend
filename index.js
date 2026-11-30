@@ -31,7 +31,7 @@ app.get("/", (request, response) => {
 app.post("/cadastrar", (request, response) => {
     const { titulo, artista, genero, ano, duracao } = request.body
 
-    const comandoInsert = "INSERT INTO musicas_JulioSuares(titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
+    const comandoInsert = "INSERT INTO musicas_JulioSuares (titulo, artista, genero, ano, duracao) VALUES (?, ?, ?, ?, ?)"
 
     sql.query(comandoInsert, [titulo, artista, genero, ano, duracao], (error) => {
         if (error) {
@@ -67,5 +67,22 @@ app.delete("/apagar/:id", (request, response) => {
         }
 
         response.json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
+
+
+app.put("/editar/:id", (request, response) => {
+    const { id } = request.params
+    const { titulo, artista, genero, ano, duracao } = request.body
+
+    const comandoUpdate = "UPDATE musicas_JulioSuares SET titulo = ?, artista = ?, genero = ?, ano = ?, duracao = ? WHERE id = ?"
+
+    sql.query(comandoUpdate, [titulo, artista, genero, ano, duracao, id], (error) => {
+        if (error) {
+            console.log(error)
+            return
+        }
+
+        response.json({ mensagem: "Música alterada com sucesso!" })
     })
 })
