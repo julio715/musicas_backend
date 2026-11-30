@@ -58,7 +58,7 @@ export default app
 app.get("/musica/:id", (request, response) => {
     const { id } = request.params
 
-    const comandoSelect = "SELECT * FROM musicas_seunome WHERE id = ?"
+    const comandoSelect = "SELECT * FROM musicas_JulioSuares WHERE id = ?"
 
     sql.query(comandoSelect, [id], (error, data) => {
         if (error) {
